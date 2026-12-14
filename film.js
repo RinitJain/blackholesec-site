@@ -23,17 +23,29 @@
   var seed = 11;
   function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
 
+  // The scene is drawn in a fixed design space and scaled to fit the frame,
+  // so it keeps the same proportions on a watch, a phone, a laptop or a TV.
+  var PORTRAIT = { w: 360, h: 450 }, LANDSCAPE = { w: 960, h: 540 };
+  var lastSize = "", showLabels = true;
   function layout() {
     var r = canvas.getBoundingClientRect();
+    var pw = Math.max(2, r.width), ph = Math.max(2, r.height);
+    var key = Math.round(pw) + "x" + Math.round(ph);
+    if (key === lastSize) return false;
+    lastSize = key;
     dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.max(2, r.width); H = Math.max(2, r.height);
-    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    portrait = H > W * 0.9;
+    canvas.width = Math.round(pw * dpr); canvas.height = Math.round(ph * dpr);
+    portrait = ph > pw * 0.9;
+    var D = portrait ? PORTRAIT : LANDSCAPE;
+    var sc = Math.min(pw / D.w, ph / D.h);
+    showLabels = sc >= 0.6;
+    var ox = (pw - D.w * sc) / 2, oy = (ph - D.h * sc) / 2;
+    ctx.setTransform(dpr * sc, 0, 0, dpr * sc, dpr * ox, dpr * oy);
+    W = D.w; H = D.h;
     if (portrait) {
-      cx = W * 0.5; cy = H * 0.6; R = Math.min(W * 0.34, H * 0.24);
+      cx = W * 0.5; cy = H * 0.52; R = 112;
       gate.a = -Math.PI / 2;
-      src.x = W * 0.5; src.y = H * 0.2;
+      src.x = W * 0.5; src.y = 58;
     } else {
       cx = W * 0.36; cy = H * 0.5; R = Math.min(H * 0.32, W * 0.2);
       gate.a = 0;
@@ -49,6 +61,7 @@
         bits.push({ t: SNIPPETS[j], x: Math.cos(ang) * d, y: Math.sin(ang) * d, vx: (rnd() - 0.5) * 0.0026, vy: (rnd() - 0.5) * 0.0026 });
       }
     }
+    return true;
   }
 
   function spawnBeam() {
@@ -76,7 +89,7 @@
       setTimeout(function () { caption.textContent = CAPTIONS[phase]; caption.style.opacity = 1; }, 300);
     }
 
-    ctx.clearRect(0, 0, W, H);
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.restore();
     // stars
     for (var i = 0; i < stars.length; i++) {
       var s = stars[i];
@@ -87,10 +100,11 @@
     ctx.globalAlpha = 1;
 
     // the AI model (a blue star)
-    var glow = ctx.createRadialGradient(src.x, src.y, 0, src.x, src.y, R * 0.7);
+    var gr = portrait ? R * 0.42 : R * 0.7;
+    var glow = ctx.createRadialGradient(src.x, src.y, 0, src.x, src.y, gr);
     glow.addColorStop(0, "rgba(220,232,255,.95)"); glow.addColorStop(0.12, "rgba(143,184,255,.65)"); glow.addColorStop(1, "rgba(143,184,255,0)");
-    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(src.x, src.y, R * 0.7, 0, 6.283); ctx.fill();
-    if (portrait) label("AI MODEL", src.x + R * 0.42, src.y, "#b9d2ff", "left");
+    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(src.x, src.y, gr, 0, 6.283); ctx.fill();
+    if (portrait) label("AI MODEL", src.x + 30, src.y, "#b9d2ff", "left");
     else label("AI MODEL", src.x, src.y + R * 0.32, "#b9d2ff", "center");
 
     // beams of AI power flowing in
@@ -130,18 +144,23 @@
       ctx.beginPath(); ctx.arc(cx, cy, R + ring * 9, 0, 6.283); ctx.stroke();
     }
     ctx.setLineDash([]);
-    if (portrait) label("YOUR BOUNDARY", cx - R * 0.62, cy - R * 0.98, "#ffd7a8", "center");
+    if (portrait) label("YOUR BOUNDARY", cx, cy + R + 15, "#ffd7a8", "center");
     else label("YOUR BOUNDARY", cx, cy - R - 22, "#ffd7a8", "center");
 
     // code moving inside; bounces off the horizon
-    ctx.font = "500 " + Math.max(10, Math.round(R * 0.085)) + "px 'JetBrains Mono', monospace";
+    ctx.font = "500 " + (portrait ? 11 : Math.max(10, Math.round(R * 0.085))) + "px 'JetBrains Mono', monospace";
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    var fs = portrait ? 11 : Math.max(10, Math.round(R * 0.085)), hh = (fs * 0.5 + 3) / R, gap = 6 / R;
+    for (var m = 0; m < bits.length; m++) bits[m].hw = (ctx.measureText(bits[m].t).width * 0.5 + 2) / R;
+    // keep the code labels apart: treat each as a box and push overlapping boxes away on the cheaper axis
     for (var a1 = 0; a1 < bits.length; a1++) {
       for (var a2 = a1 + 1; a2 < bits.length; a2++) {
-        var A = bits[a1], B = bits[a2], ddx = (A.x - B.x) * 0.55, ddy = A.y - B.y, dd = Math.hypot(ddx, ddy);
-        if (dd < 0.2 && dd > 0.0001) {
-          var push = (0.2 - dd) * 0.0009 * (dt / 16);
-          A.vx += ddx / dd * push; A.vy += ddy / dd * push; B.vx -= ddx / dd * push; B.vy -= ddy / dd * push;
+        var A = bits[a1], B = bits[a2], ddx = A.x - B.x, ddy = A.y - B.y;
+        var ox = A.hw + B.hw + gap - Math.abs(ddx), oy = 2 * hh + gap - Math.abs(ddy);
+        if (ox > 0 && oy > 0) {
+          var k = Math.min(1, dt / 16) * 0.12;
+          if (oy * 2.2 < ox) { var sy0 = ddy >= 0 ? 1 : -1; A.y += sy0 * oy * k; B.y -= sy0 * oy * k; A.vy += sy0 * 0.0004; B.vy -= sy0 * 0.0004; }
+          else { var sx0 = ddx >= 0 ? 1 : -1; A.x += sx0 * ox * k; B.x -= sx0 * ox * k; A.vx += sx0 * 0.0004; B.vx -= sx0 * 0.0004; }
         }
       }
     }
@@ -153,11 +172,12 @@
       var sx = q.x * Math.cos(swirl) - q.y * Math.sin(swirl), sy = q.x * Math.sin(swirl) + q.y * Math.cos(swirl);
       q.x = sx + q.vx * (dt / 16) * (phase === 1 ? 2.2 : 1);
       q.y = sy + q.vy * (dt / 16) * (phase === 1 ? 2.2 : 1);
-      var d = Math.hypot(q.x, q.y), lim = 0.8;
-      if (d > lim) {
-        var nx = q.x / d, ny = q.y / d, dot = q.vx * nx + q.vy * ny;
+      // the whole label stays inside the horizon: test its farthest corner
+      var lim = 0.9, cxn = Math.abs(q.x) + q.hw, cyn = Math.abs(q.y) + hh;
+      if (Math.hypot(cxn, cyn) > lim) {
+        var d = Math.hypot(q.x, q.y) || 1, nx = q.x / d, ny = q.y / d, dot = q.vx * nx + q.vy * ny;
         if (dot > 0) { q.vx -= 2 * dot * nx; q.vy -= 2 * dot * ny; sparkAt(cx + nx * R, cy + ny * R, "255,174,107", 7); }
-        q.x = nx * lim; q.y = ny * lim;
+        for (var it = 0; it < 12 && Math.hypot(Math.abs(q.x) + q.hw, Math.abs(q.y) + hh) > lim; it++) { q.x *= 0.96; q.y *= 0.96; }
       }
       var px = cx + q.x * R, py = cy + q.y * R;
       ctx.globalAlpha = 0.95;
@@ -188,7 +208,8 @@
     ctx.fill(); ctx.stroke();
     ctx.shadowBlur = 0;
     ctx.restore();
-    label("GUARDED GATE", gate.x + (portrait ? 0 : 0), gate.y + (portrait ? -gs - 18 : gs + 26), "#cdbcff", "center");
+    if (portrait) label("GUARDED GATE", gate.x + gs + 8, gate.y - 8, "#cdbcff", "left");
+    else label("GUARDED GATE", gate.x, gate.y + gs + 26, "#cdbcff", "center");
 
     if (!reduce && visible) requestAnimationFrame(frame);
     else running = false;
@@ -196,7 +217,8 @@
 
   function sparkAt(x, y, c, m) { if (sparks.length < 60) sparks.push({ x: x, y: y, c: c, m: m * 3, l: 1 }); }
   function label(text, x, y, color, align) {
-    ctx.font = "500 " + Math.max(9, Math.round(Math.min(W, H) * 0.022)) + "px 'JetBrains Mono', monospace";
+    if (!showLabels) return;
+    ctx.font = "500 " + (portrait ? 10 : 12) + "px 'JetBrains Mono', monospace";
     ctx.textAlign = align; ctx.textBaseline = "middle";
     ctx.fillStyle = color; ctx.globalAlpha = 0.85;
     ctx.fillText(text.split("").join(String.fromCharCode(8202)), x, y);
@@ -206,7 +228,11 @@
   var visible = false, running = false;
   function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(frame); } }
   layout();
-  window.addEventListener("resize", function () { layout(); if (reduce) frame(performance.now()); });
+  function relayout() { if (layout() && reduce) frame(performance.now()); }
+  // Only redraw the layout when the frame itself changes size, not when a
+  // phone's address bar slides in and out.
+  if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(canvas);
+  else window.addEventListener("resize", relayout);
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }, { threshold: 0.05 }).observe(canvas);
   } else { visible = true; start(); }
