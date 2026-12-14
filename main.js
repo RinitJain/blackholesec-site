@@ -52,6 +52,33 @@
     });
   });
 
+  /* ---------- Feature selector: one capability at a time ---------- */
+  document.querySelectorAll("[data-orbit]").forEach(function (root) {
+    var tabs = [].slice.call(root.querySelectorAll('[role="tab"]'));
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j, panel = document.getElementById(t.getAttribute("aria-controls"));
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        if (panel) panel.hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { select(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = tabs.length, j = -1;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") j = (i + 1) % n;
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") j = (i - 1 + n) % n;
+        else if (e.key === "Home") j = 0;
+        else if (e.key === "End") j = n - 1;
+        if (j >= 0) { e.preventDefault(); select(j, true); }
+      });
+    });
+    select(0, false);
+    root.classList.add("is-ready");
+  });
+
   /* ---------- Static starfield (painted once) ---------- */
   (function paintStars() {
     var host = document.querySelector(".starfield");

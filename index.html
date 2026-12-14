@@ -171,31 +171,48 @@
           </div>
         </figure>
 
-        <div class="grid-3 features">
-          <article class="panel spot reveal"><span class="glyph g1" aria-hidden="true"></span>
-            <h3>Local-first by design</h3>
-            <p>Your codebase, index, context and orchestration stay on your own machines. Fully local models are supported for work that must never leave.</p>
-          </article>
-          <article class="panel spot reveal"><span class="glyph g2" aria-hidden="true"></span>
-            <h3>Policy gates that fail closed</h3>
-            <p>Every file read, tool call and model call is checked against your policy. If a policy is missing or broken, the answer is no.</p>
-          </article>
-          <article class="panel spot reveal"><span class="glyph g3" aria-hidden="true"></span>
-            <h3>Redacted before it leaves</h3>
-            <p>Secrets are stripped and names are replaced with stable aliases before any cloud call. Sensitive code is routed to local models only.</p>
-          </article>
-          <article class="panel spot reveal"><span class="glyph g4" aria-hidden="true"></span>
-            <h3>A tamper-evident record</h3>
-            <p>A SHA-256 hash-chained log of every query, policy decision, redaction and model call, which anyone can verify for tampering. Ready for your auditors.</p>
-          </article>
-          <article class="panel spot reveal"><span class="glyph g5" aria-hidden="true"></span>
-            <h3>Many agents, one authority</h3>
-            <p>Agents can ask for context and tools, but they can never grant them. Each agent has its own clearance, and every request is checked against it. Checks on the person and the agent together are next.</p>
-          </article>
-          <article class="panel spot reveal"><span class="glyph g6" aria-hidden="true"></span>
-            <h3>Bring any model</h3>
-            <p>Use local models through Ollama or any OpenAI-compatible server, or a cloud model you trust through one policy-enforcing gateway. No lock-in to one vendor.</p>
-          </article>
+        <div class="orbit reveal" data-orbit>
+          <div class="ot-list" role="tablist" aria-label="What Blackhole Sec does">
+            <button class="ot-tab" type="button" role="tab" id="ot-t1" aria-controls="ot-p1" aria-selected="true"><span class="glyph g1" aria-hidden="true"></span><span class="ot-num" aria-hidden="true">01</span><span class="ot-name">Local-first</span></button>
+            <button class="ot-tab" type="button" role="tab" id="ot-t2" aria-controls="ot-p2" aria-selected="false" tabindex="-1"><span class="glyph g2" aria-hidden="true"></span><span class="ot-num" aria-hidden="true">02</span><span class="ot-name">Fail-closed gates</span></button>
+            <button class="ot-tab" type="button" role="tab" id="ot-t3" aria-controls="ot-p3" aria-selected="false" tabindex="-1"><span class="glyph g3" aria-hidden="true"></span><span class="ot-num" aria-hidden="true">03</span><span class="ot-name">Redaction</span></button>
+            <button class="ot-tab" type="button" role="tab" id="ot-t4" aria-controls="ot-p4" aria-selected="false" tabindex="-1"><span class="glyph g4" aria-hidden="true"></span><span class="ot-num" aria-hidden="true">04</span><span class="ot-name">Audit trail</span></button>
+            <button class="ot-tab" type="button" role="tab" id="ot-t5" aria-controls="ot-p5" aria-selected="false" tabindex="-1"><span class="glyph g5" aria-hidden="true"></span><span class="ot-num" aria-hidden="true">05</span><span class="ot-name">One authority</span></button>
+            <button class="ot-tab" type="button" role="tab" id="ot-t6" aria-controls="ot-p6" aria-selected="false" tabindex="-1"><span class="glyph g6" aria-hidden="true"></span><span class="ot-num" aria-hidden="true">06</span><span class="ot-name">Any model</span></button>
+          </div>
+          <div class="ot-stage">
+            <span class="ot-ring" aria-hidden="true"></span>
+            <div class="ot-panel" role="tabpanel" id="ot-p1" aria-labelledby="ot-t1" tabindex="0">
+              <span class="glyph ot-big g1" aria-hidden="true"></span>
+              <h3>Local-first by design</h3>
+              <p>Your codebase, index, context and orchestration stay on your own machines. Fully local models are supported for work that must never leave.</p>
+            </div>
+            <div class="ot-panel" role="tabpanel" id="ot-p2" aria-labelledby="ot-t2" tabindex="0">
+              <span class="glyph ot-big g2" aria-hidden="true"></span>
+              <h3>Policy gates that fail closed</h3>
+              <p>Every file read, tool call and model call is checked against your policy. If a policy is missing or broken, the answer is no.</p>
+            </div>
+            <div class="ot-panel" role="tabpanel" id="ot-p3" aria-labelledby="ot-t3" tabindex="0">
+              <span class="glyph ot-big g3" aria-hidden="true"></span>
+              <h3>Redacted before it leaves</h3>
+              <p>Secrets are stripped and names are replaced with stable aliases before any cloud call. Sensitive code is routed to local models only.</p>
+            </div>
+            <div class="ot-panel" role="tabpanel" id="ot-p4" aria-labelledby="ot-t4" tabindex="0">
+              <span class="glyph ot-big g4" aria-hidden="true"></span>
+              <h3>A tamper-evident record</h3>
+              <p>A SHA-256 hash-chained log of every query, policy decision, redaction and model call, which anyone can verify for tampering. Ready for your auditors.</p>
+            </div>
+            <div class="ot-panel" role="tabpanel" id="ot-p5" aria-labelledby="ot-t5" tabindex="0">
+              <span class="glyph ot-big g5" aria-hidden="true"></span>
+              <h3>Many agents, one authority</h3>
+              <p>Agents can ask for context and tools, but they can never grant them. Each agent has its own clearance, and every request is checked against it. Checks on the person and the agent together are next.</p>
+            </div>
+            <div class="ot-panel" role="tabpanel" id="ot-p6" aria-labelledby="ot-t6" tabindex="0">
+              <span class="glyph ot-big g6" aria-hidden="true"></span>
+              <h3>Bring any model</h3>
+              <p>Use local models through Ollama or any OpenAI-compatible server, or a cloud model you trust through one policy-enforcing gateway. No lock-in to one vendor.</p>
+            </div>
+          </div>
         </div>
         <p class="footnote reveal">Blackhole Sec is in in-house testing. This section describes what it is designed to do, and some capabilities are still being built.</p>
       </div>
