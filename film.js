@@ -219,9 +219,14 @@
   function label(text, x, y, color, align) {
     if (!showLabels) return;
     ctx.font = "500 " + (portrait ? 10 : 12) + "px 'JetBrains Mono', monospace";
-    ctx.textAlign = align; ctx.textBaseline = "middle";
+    ctx.textBaseline = "middle"; ctx.textAlign = "left";
     ctx.fillStyle = color; ctx.globalAlpha = 0.85;
-    ctx.fillText(text.split("").join(String.fromCharCode(8202)), x, y);
+    // Draw letter by letter with a fixed gap. Space characters such as the
+    // hair space render very wide on iPhone, which spread the labels out.
+    var gap = portrait ? 1.6 : 2, w = [], total = 0;
+    for (var i = 0; i < text.length; i++) { w[i] = ctx.measureText(text[i]).width; total += w[i] + (i ? gap : 0); }
+    var cx0 = align === "center" ? x - total / 2 : align === "right" ? x - total : x;
+    for (var j = 0; j < text.length; j++) { ctx.fillText(text[j], cx0, y); cx0 += w[j] + gap; }
     ctx.globalAlpha = 1;
   }
 
