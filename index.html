@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Blackhole Sec | AI power in. No secrets out.</title>
+  <meta name="description" content="Blackhole Sec is a local-first security layer for AI coding. Your teams use the AI models they want, while source code, secrets and IP stay inside your boundary. Coming soon.">
+  <meta name="theme-color" content="#020207">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://blackholesec.ai/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Blackhole Sec">
+  <meta property="og:url" content="https://blackholesec.ai/">
+  <meta property="og:title" content="Blackhole Sec | AI power in. No secrets out.">
+  <meta property="og:description" content="A local-first security layer for AI coding, for teams whose code can't leave the building. Coming soon.">
+  <meta property="og:image" content="https://blackholesec.ai/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/Unbounded.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/HankenGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <style>.hud b{font-weight:600;color:var(--amber);letter-spacing:.18em}@media (max-width:560px){.hud{flex-wrap:wrap;row-gap:4px;max-width:100%;font-size:11px;border-radius:18px}}</style>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Blackhole Sec","url":"https://blackholesec.ai/","logo":"https://blackholesec.ai/favicon.svg","email":"horizon@blackholesec.ai","founder":{"@type":"Person","name":"Rinit Jain","jobTitle":"Founder","sameAs":["https://www.linkedin.com/in/rinitjain/"]}}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="starfield" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav" id="top">
+    <a class="brand" href="#top" aria-label="Blackhole Sec home">
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <defs>
+          <linearGradient id="bm-disk" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#ffb070"/><stop offset=".5" stop-color="#fff3e0"/><stop offset="1" stop-color="#8fb8ff"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="32" cy="32" rx="29" ry="9" fill="none" stroke="url(#bm-disk)" stroke-width="2.4" opacity=".9"/>
+        <circle cx="32" cy="32" r="13.5" fill="none" stroke="url(#bm-disk)" stroke-width="1.6" opacity=".75"/>
+        <circle cx="32" cy="32" r="11" fill="#000"/>
+        <path d="M3 32 A29 9 0 0 0 61 32" fill="none" stroke="url(#bm-disk)" stroke-width="2.4"/>
+      </svg>
+      <span class="brand-word">Blackhole <b>Sec</b></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#film">Explainer</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#roadmap">Roadmap</a></li>
+        <li><a href="#founder">Founder</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-line nav-cta" href="#access">Early access</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero-canvas" id="singularity" aria-hidden="true"></canvas>
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <p class="hud reveal"><span class="pulse" aria-hidden="true"></span><b>Coming soon</b> <i aria-hidden="true">/</i> Something is forming beyond the horizon</p>
+        <h1 id="hero-title" class="display reveal">
+          <span class="line">AI power in.</span>
+          <span class="line accent">No secrets out.</span>
+        </h1>
+        <p class="lede reveal">Use everything AI has to offer. Your proprietary code, IP and secrets stay on your machine, and nothing reaches a model unless your policy allows it. Blackhole Sec is the local-first security layer for AI coding, with no enterprise licence needed.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-solid" href="#access">Request early access <span aria-hidden="true">→</span></a>
+          <a class="btn btn-line" href="#film"><span class="play" aria-hidden="true"></span>Watch how it works</a>
+        </div>
+      </div>
+      <div class="hero-readout wrap" aria-hidden="true">
+        <span>Status <b>In-house testing</b></span>
+        <span>Boundary <b>Local</b></span>
+        <span>Egress <b>Policy-gated</b></span>
+        <span>Audit <b>Hash-chained</b></span>
+      </div>
+      <a class="scroll-cue" href="#problem" aria-label="Scroll to the next section"><span></span></a>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Local-first</span><span>Fail-closed policy</span><span>Redaction before egress</span><span>Tamper-evident audit</span><span>Any model</span><span>Many agents, one authority</span>
+        <span>Local-first</span><span>Fail-closed policy</span><span>Redaction before egress</span><span>Tamper-evident audit</span><span>Any model</span><span>Many agents, one authority</span>
+      </div>
+    </div>
+
+    <!-- PROBLEM -->
+    <section class="section" id="problem" aria-labelledby="problem-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>01</span>The problem</p>
+        <h2 id="problem-title" class="h2 reveal">To use AI on your code today, <em>your code has to leave your machine.</em></h2>
+        <p class="sub reveal">AI coding agents are now standard. For teams with proprietary code, they force a bad trade between productivity and control.</p>
+        <div class="grid-3">
+          <article class="panel reveal">
+            <span class="panel-no" aria-hidden="true">i</span>
+            <h3>Code leaves the building</h3>
+            <p>Source code, keys and business logic get sent to servers you don't control, along with every prompt.</p>
+          </article>
+          <article class="panel reveal">
+            <span class="panel-no" aria-hidden="true">ii</span>
+            <h3>Security costs extra</h3>
+            <p>Privacy and admin controls usually sit behind enterprise tiers, priced per seat, on top of the AI you already pay for.</p>
+          </article>
+          <article class="panel reveal">
+            <span class="panel-no" aria-hidden="true">iii</span>
+            <h3>No proof of what happened</h3>
+            <p>When several agents read files and run tools, it's hard to show which code entered which prompt, or who approved it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FILM -->
+    <section class="section" id="film" aria-labelledby="film-title">
+      <div class="nebula nebula-a" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker reveal"><span>02</span>The explainer</p>
+        <h2 id="film-title" class="h2 reveal">Watch the horizon <em>hold.</em></h2>
+        <p class="sub reveal">Your code stays inside the boundary. AI power still comes in, through one guarded gate that checks and records every crossing.</p>
+        <figure class="film reveal">
+          <div class="film-frame">
+            <span class="film-tag film-tag-l" aria-hidden="true">OBS / Blackhole Sec</span>
+            <span class="film-tag film-tag-r" aria-hidden="true"><i class="rec"></i>Explainer</span>
+            <!-- FILM:START -->
+            <canvas class="film-canvas" id="film-canvas" role="img" aria-label="Animation: code moves around inside a glowing boundary and never leaves it, while streams of AI power enter through a single guarded gate on the boundary's edge."></canvas>
+            <p class="film-caption" id="film-caption" aria-hidden="true">Your code stays inside the horizon.</p>
+            <!-- FILM:END -->
+          </div>
+          <figcaption class="film-legend">
+            <span><i class="sw sw-code"></i>Your code</span>
+            <span><i class="sw sw-ai"></i>AI power, coming in</span>
+            <span><i class="sw sw-gate"></i>The guarded gate</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="kicker reveal"><span>03</span>How it works</p>
+        <h2 id="how-title" class="h2 reveal">A security boundary that <em>lives on your machines.</em></h2>
+        <p class="sub reveal">Blackhole Sec runs locally as the single authority between your code and any AI model. Agents work inside the boundary. Only the minimum, cleaned context ever crosses it, and only when your policy allows.</p>
+
+        <figure class="flow reveal" aria-label="Your codebase stays on your machines. Blackhole Sec sits in the middle with policy gates, redaction and an audit trail. Only cleaned context reaches any AI model.">
+          <div class="flow-node">
+            <span class="flow-k">Inside</span>
+            <span class="flow-label">Your codebase</span>
+            <span class="flow-note">Stays on your machines</span>
+          </div>
+          <div class="flow-beam" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="flow-node flow-core">
+            <span class="flow-horizon" aria-hidden="true"></span>
+            <span class="flow-k">The horizon</span>
+            <span class="flow-label">Blackhole Sec</span>
+            <span class="flow-note">Policy gates, redaction, audit trail</span>
+          </div>
+          <div class="flow-beam flow-beam-clean" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div class="flow-node">
+            <span class="flow-k">Outside</span>
+            <span class="flow-label">Any AI model</span>
+            <span class="flow-note">Local, or a cloud provider you trust</span>
+          </div>
+        </figure>
+
+        <div class="grid-3 features">
+          <article class="panel spot reveal"><span class="glyph g1" aria-hidden="true"></span>
+            <h3>Local-first by design</h3>
+            <p>Your codebase, index, context and orchestration stay on your own machines. Fully local models are supported for work that must never leave.</p>
+          </article>
+          <article class="panel spot reveal"><span class="glyph g2" aria-hidden="true"></span>
+            <h3>Policy gates that fail closed</h3>
+            <p>Every file read, tool call and model call is checked against your policy. If a policy is missing or broken, the answer is no.</p>
+          </article>
+          <article class="panel spot reveal"><span class="glyph g3" aria-hidden="true"></span>
+            <h3>Redacted before it leaves</h3>
+            <p>Secrets are stripped and names are replaced with stable aliases before any cloud call. Sensitive code is routed to local models only.</p>
+          </article>
+          <article class="panel spot reveal"><span class="glyph g4" aria-hidden="true"></span>
+            <h3>A tamper-evident record</h3>
+            <p>A SHA-256 hash-chained log of every query, policy decision, redaction and model call, which anyone can verify for tampering. Ready for your auditors.</p>
+          </article>
+          <article class="panel spot reveal"><span class="glyph g5" aria-hidden="true"></span>
+            <h3>Many agents, one authority</h3>
+            <p>Agents can ask for context and tools, but they can never grant them. Each agent has its own clearance, and every request is checked against it. Checks on the person and the agent together are next.</p>
+          </article>
+          <article class="panel spot reveal"><span class="glyph g6" aria-hidden="true"></span>
+            <h3>Bring any model</h3>
+            <p>Use local models through Ollama or any OpenAI-compatible server, or a cloud model you trust through one policy-enforcing gateway. No lock-in to one vendor.</p>
+          </article>
+        </div>
+        <p class="footnote reveal">Blackhole Sec is in in-house testing. This section describes what it is designed to do, and some capabilities are still being built.</p>
+      </div>
+    </section>
+
+    <!-- MANIFESTO -->
+    <section class="manifesto" aria-label="Why the name">
+      <div class="wrap">
+        <p class="manifesto-line reveal">Like an event horizon, <em>nothing escapes.</em><br>Unlike one, <em>you decide what comes in.</em></p>
+      </div>
+    </section>
+
+    <!-- WHO -->
+    <section class="section section-tight" id="who" aria-labelledby="who-title">
+      <div class="wrap who">
+        <div>
+          <p class="kicker reveal"><span>04</span>Who it's for</p>
+          <h2 id="who-title" class="h2 reveal">Teams whose code <em>is the business.</em></h2>
+          <p class="sub reveal">Built for engineering teams that want AI coding agents but can't let proprietary code, credentials or regulated data leave their control.</p>
+        </div>
+        <ul class="chips reveal" aria-label="Who Blackhole Sec is for">
+          <li>Banks and fintech</li>
+          <li>Healthcare</li>
+          <li>Defense and government suppliers</li>
+          <li>Enterprise product teams</li>
+          <li>Startups protecting core IP</li>
+          <li>Security and compliance leads</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ROADMAP -->
+    <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+      <div class="nebula nebula-b" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="kicker reveal"><span>05</span>Roadmap</p>
+        <h2 id="roadmap-title" class="h2 reveal">From first orbit <em>to production.</em></h2>
+        <p class="sub reveal">The design is done and a working prototype is in in-house testing today. A private beta comes next.</p>
+        <ol class="orbit">
+          <li class="stop is-done reveal">
+            <span class="planet" aria-hidden="true"></span>
+            <span class="stage">Done</span>
+            <h3>Architecture and threat model</h3>
+            <p>The security model, the single local authority and the rules every agent must follow.</p>
+          </li>
+          <li class="stop is-done reveal">
+            <span class="planet" aria-hidden="true"></span>
+            <span class="stage">Done</span>
+            <h3>Working prototype</h3>
+            <p>The local core, policy gates, redaction and audit chain, running end to end.</p>
+          </li>
+          <li class="stop is-now reveal">
+            <span class="planet" aria-hidden="true"></span>
+            <span class="stage">Now</span>
+            <h3>In-house testing</h3>
+            <p>Hardening the prototype on our own code and trying to break our own redaction.</p>
+          </li>
+          <li class="stop reveal">
+            <span class="planet" aria-hidden="true"></span>
+            <span class="stage">Coming soon</span>
+            <h3>Private beta</h3>
+            <p>A small group of design partners using Blackhole Sec on their own proprietary code.</p>
+          </li>
+          <li class="stop reveal">
+            <span class="planet" aria-hidden="true"></span>
+            <span class="stage">Then</span>
+            <h3>Production release</h3>
+            <p>General availability, with the full audit trail and admin controls for security teams.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section class="section" id="founder" aria-labelledby="founder-title">
+      <div class="wrap founder">
+        <div class="founder-photo reveal">
+          <div class="founder-orbit" aria-hidden="true"><i></i></div>
+          <img src="/founder.webp" width="400" height="400" alt="Rinit Jain" decoding="async" loading="lazy">
+        </div>
+        <div class="founder-copy">
+          <p class="kicker reveal"><span>06</span>Founder</p>
+          <h2 id="founder-title" class="h2 reveal">Rinit Jain</h2>
+          <p class="role reveal">Founder, Blackhole Sec</p>
+          <p class="reveal">Rinit started Blackhole Sec on a simple belief: teams shouldn't have to choose between the speed of AI and the safety of their code. Rinit works where AI meets security, building tools that engineers want to use and security teams can trust.</p>
+          <div class="cta-row reveal">
+            <a class="btn btn-line" href="https://www.linkedin.com/in/rinitjain/" target="_blank" rel="noopener noreferrer">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.6 8.65 22 11.2 22 14.5V21h-4v-5.8c0-1.4-.03-3.2-1.95-3.2-1.95 0-2.25 1.52-2.25 3.1V21h-4z"/></svg>
+              Connect on LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-tight" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq">
+        <div>
+          <p class="kicker reveal"><span>07</span>Questions</p>
+          <h2 id="faq-title" class="h2 reveal">Before you <em>cross over.</em></h2>
+        </div>
+        <div class="faq-list">
+          <details class="reveal">
+            <summary>Does our code ever leave our machines?</summary>
+            <p>Only if your policy allows it. Blackhole Sec runs locally and is the only path between your code and a model. Work marked sensitive can be kept on local models, and anything sent to a cloud model is cleaned first, with secrets stripped and names swapped for stable aliases.</p>
+          </details>
+          <details class="reveal">
+            <summary>Which AI models can we use?</summary>
+            <p>Local models through Ollama or any OpenAI-compatible server, or a cloud model you already trust, all through one gateway that enforces your policy.</p>
+          </details>
+          <details class="reveal">
+            <summary>Do we need an enterprise AI licence?</summary>
+            <p>No. The security layer is yours and runs on your machines, so you don't need a premium tier from a model vendor just to get privacy and admin controls.</p>
+          </details>
+          <details class="reveal">
+            <summary>Can we show auditors what the AI saw?</summary>
+            <p>Yes. Every query, policy decision, redaction and model call goes into a hash-chained record you can verify, and a full record of which files entered which prompt is being built next.</p>
+          </details>
+          <details class="reveal">
+            <summary>When can we try it?</summary>
+            <p>We're testing it in-house now and will open a small private beta soon. Email horizon@blackholesec.ai to get on the list.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACCESS / CONTACT -->
+    <section class="section access" id="access" aria-labelledby="access-title">
+      <div class="access-glow" aria-hidden="true"></div>
+      <div class="wrap access-inner">
+        <p class="kicker kicker-center reveal"><span>08</span>Early access</p>
+        <h2 id="access-title" class="display display-sm reveal">Be first through <em>the event horizon.</em></h2>
+        <p class="sub reveal">We're opening a small private beta for teams that want AI on proprietary code without giving it away. Write to us to get on the list.</p>
+        <div class="cta-row center reveal">
+          <a class="btn btn-solid" href="mailto:horizon@blackholesec.ai?subject=Blackhole%20Sec%20early%20access">Email horizon@blackholesec.ai <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>© 2026 Blackhole Sec</span>
+      <span class="footer-tag">AI power in. No secrets out.</span>
+      <a class="footer-mail" href="mailto:horizon@blackholesec.ai">horizon@blackholesec.ai</a>
+    </div>
+  </footer>
+
+  <script src="/main.js" defer></script>
+  <script src="/film.js" defer></script>
+</body>
+</html>
